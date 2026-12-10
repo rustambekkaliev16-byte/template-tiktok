@@ -1,8 +1,9 @@
 {
-  // ===== Настройки =====
-  // Куда отправлять заявки. Оставьте пустым, пока нет бэкенда: форма просто покажет «Заявка принята».
-  // Варианты: URL вебхука (Make / Zapier / n8n / свой сервер), который пересылает в Telegram или CRM (amoCRM, Bitrix24).
-  const LEAD_ENDPOINT = '';
+  // ===== Заявки в Telegram =====
+  // TG_TOKEN: токен бота от @BotFather. TG_CHAT: id чата, куда слать заявки.
+  // Пока пусто, форма только показывает «Заявка принята» и никуда не отправляет.
+  const TG_TOKEN = '';
+  const TG_CHAT = '';
 
   const form = document.getElementById('leadForm');
   const done = document.getElementById('formDone');
@@ -58,8 +59,13 @@
     submit.disabled = true;
     submit.textContent = 'Отправляем…';
     try {
-      if (LEAD_ENDPOINT) {
-        const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (TG_TOKEN && TG_CHAT) {
+        const text = '🔥 Новая заявка с сайта\n\nИмя: ' + data.name + '\nТелефон: ' + data.phone +
+          '\nПлощадки: ' + (data.platforms.join(', ') || 'не выбраны') + '\nСтраница: ' + data.page + '\nВремя: ' + data.sentAt;
+        const r = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+          method: 'POST',
+          body: new URLSearchParams({ chat_id: TG_CHAT, text }),
+        });
         if (!r.ok) throw new Error(r.status);
       }
       doneText.textContent = data.name + ', перезвоним на ' + data.phone + ' в течение 15 минут в рабочее время.';
