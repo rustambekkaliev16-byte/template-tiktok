@@ -120,3 +120,7 @@ body{padding-bottom:76px}
 }
 @media(max-width:380px){.nav-phone{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plat{transition:none}.plat:hover{transform:none}}
+.plat.wide{grid-column:span 2}
+.plat em.tag{font:600 15px/1.3 Inter,sans-serif;white-space:normal;color:var(--c)}
+@media(max-width:1080px){.plat.wide{grid-column:auto}}
+@media(max-width:600px){.plat.wide{grid-template-columns:40px minmax(0,1fr)}.plat.wide em{grid-column:1/-1;padding-top:8px}}
