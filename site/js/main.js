@@ -49,7 +49,7 @@
       name: name.value.trim(),
       phone: phone.value.trim(),
       platforms: [...form.querySelectorAll('input[name=platform]:checked')].map((i) => i.value),
-      page: location.href,
+      page: document.URL,
       sentAt: new Date().toLocaleString('ru-RU'),
     };
     if (data.name.length < 2) return showErr('Напишите, как к вам обращаться.', name);
